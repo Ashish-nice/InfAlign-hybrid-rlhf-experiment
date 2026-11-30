@@ -232,3 +232,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Submission kit (built from the repo; not part of the code)
+submission_kit/CS_F317_endsem_kit/
+submission_kit/*.zip

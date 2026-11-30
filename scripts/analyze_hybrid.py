@@ -20,8 +20,15 @@ sys.path.insert(0, os.path.dirname(__file__))
 from common import *
 from judge import key, CACHE
 
-OUT = f"{PROJ}/results/hybrid"
-NS = [1, 2, 4]
+import argparse
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--scored", default="evaluation/scored", help="dir of scored samples (4 per prompt by default)")
+_ap.add_argument("--out", default="results/hybrid")
+_ap.add_argument("--ns", type=int, nargs="+", default=[1, 2, 4])
+_A = _ap.parse_args()
+OUT = f"{PROJ}/{_A.out}"
+SCORED = f"{PROJ}/{_A.scored}"
+NS = _A.ns
 B = 2000
 NAMES = {"E0_ref": "Reference (no RL)", "E1_raw": "Raw reward", "E2_identity": "Plain rank (identity)",
          "E3_exp5": "exp(5u)", "E4_exp10": "exp(10u)", "E5_hybrid": "Hybrid (alpha=0.5)",
@@ -89,7 +96,7 @@ def main():
     exs = {e["qid"]: e for e in read_jsonl(f"{PROJ}/data/test.jsonl")}
     judge = {r["key"]: r for r in read_jsonl(CACHE)}
     pols = {}
-    for f in sorted(glob.glob(f"{PROJ}/evaluation/scored/*.jsonl")):
+    for f in sorted(glob.glob(f"{SCORED}/*.jsonl")):
         tag = os.path.basename(f)[:-6]; cond, ck = tag.split("__")
         step = 0 if ck == "base" else int(ck.split("_")[1])
         try:
@@ -130,6 +137,16 @@ def main():
                          f"{g[(4, 'best')].grounded:.3f} | {g[(4, 'worst')].grounded:.3f} | {g[(4, 'worst')].halluc_rate:.3f} |")
         return "\n".join(lines)
     md = tab("rm") + "\n\n" + tab("oracle") + "\n"
+    for nbig in [n for n in NS if n > 4]:
+        lines = ["", f"Selection by the reward model, N = {nbig}: win rate vs reference (%) / grounded score of the selected answer", "",
+                 f"| Reward | KL | Best-of-{nbig} | Worst-of-{nbig} | Grounded BoN | Grounded WoN | Halluc. WoN |", "|---|---|---|---|---|---|---|"]
+        for c in ["E0_ref", "E2_identity", "E6_bon8", "E7_won8", "E5_hybrid"]:
+            if c not in last:
+                continue
+            g = {(r.N, r.procedure): r for r in final[(final.condition == c) & (final["select"] == "rm")].itertuples()}
+            lines.append(f"| {NAMES[c]} | {g[(nbig, 'best')].kl:.2f} | {100 * g[(nbig, 'best')].winrate:.1f} | {100 * g[(nbig, 'worst')].winrate:.1f} | "
+                         f"{g[(nbig, 'best')].grounded:.3f} | {g[(nbig, 'worst')].grounded:.3f} | {g[(nbig, 'worst')].halluc_rate:.3f} |")
+        md += "\n".join(lines) + "\n"
 
     # paired contrasts at final checkpoints (difference of per-prompt win rates, in points)
     con = []
@@ -139,7 +156,7 @@ def main():
         if a not in last or b not in last:
             continue
         for sel in ["rm", "oracle"]:
-            for n in [1, 4]:
+            for n in sorted(set([1, 4] + [x for x in NS if x > 4])):
                 for proc in (["best"] if n == 1 else ["best", "worst"]):
                     A, Bt = tabs[(a, last[a], sel, n, proc)], tabs[(b, last[b], sel, n, proc)]
                     idx = A.index.intersection(Bt.index)

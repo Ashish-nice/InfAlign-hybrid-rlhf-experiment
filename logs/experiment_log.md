@@ -88,3 +88,60 @@
 2026-11-29T04:39:08+05:30 [report] DONE. results/results.csv, results/comparison_table.md, results/plots/*, report/REPORT.md written. Final adapters + RM v2 copied to models/ (scratch may be flushed). Wall clock from approval: 3.36 h.
 2026-11-30T15:22:29+05:30 [endsem] Hybrid experiment launched: E5_hybrid (Phi=0.5*Phi_BoN+0.5*Phi_WoN, t=8) job 21338; E6_bon8 + E7_won8 sharing one GPU, job 21340 (21339 cancelled: memory request too large). Same data, RM v2, calibration cache, seed and PPO settings as E1-E4 (72 steps, lr 1e-5, beta 0.1).
 2026-11-30T15:30:32+05:30 [endsem] queued eval_C=21347 + judge_C=21348 (E5 all 6 ckpts, after 21338); eval_D=21349 + judge_D=21350 (E6,E7, after 21340). Analysis: scripts/analyze_hybrid.py (BoN-4 and WoN-4 win rates vs reference, RM and oracle selection).
+2026-11-30T16:18:22 [ppo] PPO E5_hybrid done: 72 steps in 55.2 min; last kl_seq=1.08 rm=0.984 C=0.721
+2026-11-30T16:19:59 [gen] gen E5_hybrid__step_012: 480 samples for 120 prompts from data/test.jsonl in 8s -> evaluation/samples/E5_hybrid__step_012.jsonl
+2026-11-30T16:20:06 [gen] gen E5_hybrid__step_024: 480 samples for 120 prompts from data/test.jsonl in 7s -> evaluation/samples/E5_hybrid__step_024.jsonl
+2026-11-30T16:20:13 [gen] gen E5_hybrid__step_036: 480 samples for 120 prompts from data/test.jsonl in 7s -> evaluation/samples/E5_hybrid__step_036.jsonl
+2026-11-30T16:20:20 [gen] gen E5_hybrid__step_048: 480 samples for 120 prompts from data/test.jsonl in 6s -> evaluation/samples/E5_hybrid__step_048.jsonl
+2026-11-30T16:20:26 [gen] gen E5_hybrid__step_060: 480 samples for 120 prompts from data/test.jsonl in 7s -> evaluation/samples/E5_hybrid__step_060.jsonl
+2026-11-30T16:20:33 [gen] gen E5_hybrid__step_072: 480 samples for 120 prompts from data/test.jsonl in 6s -> evaluation/samples/E5_hybrid__step_072.jsonl
+2026-11-30T16:21:51 [eval] scored 480 samples from evaluation/samples/E5_hybrid__step_012.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E5_hybrid/step_012): mean RM=0.737, MC KL=0.748
+2026-11-30T16:23:03 [eval] scored 480 samples from evaluation/samples/E5_hybrid__step_024.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E5_hybrid/step_024): mean RM=0.840, MC KL=0.935
+2026-11-30T16:24:16 [eval] scored 480 samples from evaluation/samples/E5_hybrid__step_036.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E5_hybrid/step_036): mean RM=0.869, MC KL=0.950
+2026-11-30T16:25:32 [eval] scored 480 samples from evaluation/samples/E5_hybrid__step_048.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E5_hybrid/step_048): mean RM=1.027, MC KL=0.998
+2026-11-30T16:26:45 [eval] scored 480 samples from evaluation/samples/E5_hybrid__step_060.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E5_hybrid/step_060): mean RM=1.129, MC KL=1.191
+2026-11-30T16:27:58 [eval] scored 480 samples from evaluation/samples/E5_hybrid__step_072.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E5_hybrid/step_072): mean RM=1.200, MC KL=1.222
+2026-11-30T16:28:03 [judge] judge: 476 new (qid,response) pairs to judge; 3589 cached
+2026-11-30T16:30:35 [judge] judge: 476 judged in 40s, 0 JSON parse failures
+2026-11-30T16:32:04+05:30 [endsem] E5_hybrid evaluated (4 samples): final BoN-4 win 52.9%, WoN-4 50.4% vs plain rank 52.5% / 53.3% (CIs ~+-5 pts). Queued eval16=21401 (after judge_D): 16 answers/question, seed 41, for E0 and final E2/E5/E6/E7, to reduce evaluation noise and allow N up to 16.
+2026-11-30T17:26:55 [ppo] PPO E7_won8 done: 72 steps in 123.1 min; last kl_seq=0.30 rm=0.326 C=0.567
+2026-11-30T17:26:57 [ppo] PPO E6_bon8 done: 72 steps in 123.6 min; last kl_seq=2.73 rm=1.289 C=0.798
+2026-11-30T17:28:35 [gen] gen E6_bon8__step_012: 480 samples for 120 prompts from data/test.jsonl in 7s -> evaluation/samples/E6_bon8__step_012.jsonl
+2026-11-30T17:28:42 [gen] gen E6_bon8__step_024: 480 samples for 120 prompts from data/test.jsonl in 7s -> evaluation/samples/E6_bon8__step_024.jsonl
+2026-11-30T17:28:49 [gen] gen E6_bon8__step_036: 480 samples for 120 prompts from data/test.jsonl in 7s -> evaluation/samples/E6_bon8__step_036.jsonl
+2026-11-30T17:28:55 [gen] gen E6_bon8__step_048: 480 samples for 120 prompts from data/test.jsonl in 6s -> evaluation/samples/E6_bon8__step_048.jsonl
+2026-11-30T17:29:02 [gen] gen E6_bon8__step_060: 480 samples for 120 prompts from data/test.jsonl in 7s -> evaluation/samples/E6_bon8__step_060.jsonl
+2026-11-30T17:29:09 [gen] gen E6_bon8__step_072: 480 samples for 120 prompts from data/test.jsonl in 7s -> evaluation/samples/E6_bon8__step_072.jsonl
+2026-11-30T17:29:16 [gen] gen E7_won8__step_012: 480 samples for 120 prompts from data/test.jsonl in 7s -> evaluation/samples/E7_won8__step_012.jsonl
+2026-11-30T17:29:23 [gen] gen E7_won8__step_024: 480 samples for 120 prompts from data/test.jsonl in 7s -> evaluation/samples/E7_won8__step_024.jsonl
+2026-11-30T17:29:30 [gen] gen E7_won8__step_036: 480 samples for 120 prompts from data/test.jsonl in 7s -> evaluation/samples/E7_won8__step_036.jsonl
+2026-11-30T17:29:37 [gen] gen E7_won8__step_048: 480 samples for 120 prompts from data/test.jsonl in 7s -> evaluation/samples/E7_won8__step_048.jsonl
+2026-11-30T17:29:45 [gen] gen E7_won8__step_060: 480 samples for 120 prompts from data/test.jsonl in 7s -> evaluation/samples/E7_won8__step_060.jsonl
+2026-11-30T17:29:52 [gen] gen E7_won8__step_072: 480 samples for 120 prompts from data/test.jsonl in 8s -> evaluation/samples/E7_won8__step_072.jsonl
+2026-11-30T17:31:12 [eval] scored 480 samples from evaluation/samples/E6_bon8__step_012.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E6_bon8/step_012): mean RM=1.123, MC KL=1.940
+2026-11-30T17:32:25 [eval] scored 480 samples from evaluation/samples/E6_bon8__step_024.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E6_bon8/step_024): mean RM=1.239, MC KL=1.485
+2026-11-30T17:33:37 [eval] scored 480 samples from evaluation/samples/E6_bon8__step_036.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E6_bon8/step_036): mean RM=1.506, MC KL=2.208
+2026-11-30T17:34:49 [eval] scored 480 samples from evaluation/samples/E6_bon8__step_048.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E6_bon8/step_048): mean RM=1.450, MC KL=2.178
+2026-11-30T17:36:00 [eval] scored 480 samples from evaluation/samples/E6_bon8__step_060.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E6_bon8/step_060): mean RM=1.447, MC KL=2.046
+2026-11-30T17:37:13 [eval] scored 480 samples from evaluation/samples/E6_bon8__step_072.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E6_bon8/step_072): mean RM=1.694, MC KL=2.799
+2026-11-30T17:38:24 [eval] scored 480 samples from evaluation/samples/E7_won8__step_012.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E7_won8/step_012): mean RM=0.285, MC KL=0.338
+2026-11-30T17:39:37 [eval] scored 480 samples from evaluation/samples/E7_won8__step_024.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E7_won8/step_024): mean RM=0.135, MC KL=0.275
+2026-11-30T17:40:50 [eval] scored 480 samples from evaluation/samples/E7_won8__step_036.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E7_won8/step_036): mean RM=0.187, MC KL=0.245
+2026-11-30T17:42:02 [eval] scored 480 samples from evaluation/samples/E7_won8__step_048.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E7_won8/step_048): mean RM=0.018, MC KL=0.242
+2026-11-30T17:43:16 [eval] scored 480 samples from evaluation/samples/E7_won8__step_060.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E7_won8/step_060): mean RM=0.129, MC KL=0.192
+2026-11-30T17:44:28 [eval] scored 480 samples from evaluation/samples/E7_won8__step_072.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E7_won8/step_072): mean RM=0.132, MC KL=0.119
+2026-11-30T17:44:31 [judge] judge: 1009 new (qid,response) pairs to judge; 4104 cached
+2026-11-30T17:47:43 [judge] judge: 1009 judged in 81s, 0 JSON parse failures
+2026-11-30T17:48:42 [gen] gen base: 1920 samples for 120 prompts from data/test.jsonl in 13s -> evaluation16/samples/E0_ref__base.jsonl
+2026-11-30T17:49:58 [gen] gen E2_identity__step_072: 1920 samples for 120 prompts from data/test.jsonl in 14s -> evaluation16/samples/E2_identity__step_072.jsonl
+2026-11-30T17:50:14 [gen] gen E5_hybrid__step_072: 1920 samples for 120 prompts from data/test.jsonl in 16s -> evaluation16/samples/E5_hybrid__step_072.jsonl
+2026-11-30T17:50:29 [gen] gen E6_bon8__step_072: 1920 samples for 120 prompts from data/test.jsonl in 15s -> evaluation16/samples/E6_bon8__step_072.jsonl
+2026-11-30T17:50:47 [gen] gen E7_won8__step_072: 1920 samples for 120 prompts from data/test.jsonl in 18s -> evaluation16/samples/E7_won8__step_072.jsonl
+2026-11-30T17:52:48 [eval] scored 1920 samples from evaluation16/samples/E0_ref__base.jsonl (adapter=None): mean RM=-0.206, MC KL=0.000
+2026-11-30T17:56:45 [eval] scored 1920 samples from evaluation16/samples/E2_identity__step_072.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E2_identity/step_072): mean RM=0.910, MC KL=0.793
+2026-11-30T18:00:43 [eval] scored 1920 samples from evaluation16/samples/E5_hybrid__step_072.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E5_hybrid/step_072): mean RM=1.211, MC KL=1.298
+2026-11-30T18:04:42 [eval] scored 1920 samples from evaluation16/samples/E6_bon8__step_072.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E6_bon8/step_072): mean RM=1.766, MC KL=2.776
+2026-11-30T18:08:44 [eval] scored 1920 samples from evaluation16/samples/E7_won8__step_072.jsonl (adapter=/scratch/users/goel/infalign/checkpoints/E7_won8/step_072): mean RM=0.329, MC KL=0.188
+2026-11-30T18:08:45 [judge] judge: 4739 new (qid,response) pairs to judge; 5302 cached
+2026-11-30T18:14:54 [judge] judge: 4739 judged in 321s, 1 JSON parse failures
+2026-11-30T18:19:36+05:30 [endsem] 16-answer eval done (job 21401). Main result (RM selection): hybrid WoN-4 57.1% vs plain rank 53.1% (+4.0 [1.5,6.4]); BoN-4 all ~50-52%; hybrid ~ BoN-t8 at KL 1.30 vs 2.78; WoN-t8 barely trained (KL 0.19). Equal-KL fit (4-answer ckpts): hybrid-plain WoN-4 +0.1 [-3.0,3.3]. Report: report_endsem/, slides: presentation/rl_project_presentation_updated.pdf.

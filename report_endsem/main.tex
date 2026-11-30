@@ -1,0 +1,330 @@
+\documentclass{article}
+\usepackage{main}
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+%\usepackage{cite}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+%\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}  % colors
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage[normalem]{ulem}
+\usepackage{cancel}
+\usepackage{natbib}
+\allowdisplaybreaks
+\usepackage[none]{hyphenat}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{definition}{Definition}[section]
+\newtheorem{assumption}{Assumption}[section]
+\newtheorem{remark}{Remark}[section]
+\newtheorem{fact}{Fact}[section]
+\newtheorem{proof}{Proof}[section]
+
+\newcommand{\pref}{\pi_{\mathrm{ref}}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\PhiB}{\Phi_{\mathrm{BoN}}}
+\newcommand{\PhiW}{\Phi_{\mathrm{WoN}}}
+\newcommand{\PhiH}{\Phi_{\mathrm{hyb}}}
+
+\title{Blending Best-of-N and Worst-of-N Rewards in InfAlign: End-Semester Project Report}
+
+\author{{Ashish Peddi} \\
+	2024A7PS0577P\\
+	CSIS
+	\And
+	{Anshuman Pathak} \\
+	2024A7PS0032P\\
+	CSIS
+}
+
+\begin{document}
+	\maketitle
+
+	\begin{abstract}
+		InfAlign aligns a language model for a known inference-time procedure by calibrating the reward into a rank and reshaping it: an exponential curve for Best-of-$N$, a negative exponential for Worst-of-$N$. Deployed models may face both procedures, helpful users served by Best-of-$N$ and adversaries who resample. We propose a hybrid reward, $\alpha\,\Phi_{\mathrm{BoN}}+(1-\alpha)\,\Phi_{\mathrm{WoN}}$, and study it in two ways. In an idealised model and a tabular simulation (presented earlier), the $\alpha=0.5$ hybrid kept about 99\% of the Best-of-4 gain of the pure Best-of-$N$ reward and recovered about half of its Worst-of-4 loss, but lost to the plain calibrated reward on a balanced workload. We then trained Qwen2.5-1.5B-Instruct with PPO on evidence-grounded question answering over scientific papers (QASPER), using a learned groundedness reward model, with the hybrid, the pure Best-of-$N$ and Worst-of-$N$ curves, and the plain calibrated reward, and evaluated Best-of-$N$ and Worst-of-$N$ win rates against the reference model with an independent 7B claim-level judge. No reward improved reward-model-selected Best-of-$N$ (all within two points of 50\%). On Worst-of-$N$, the hybrid gave the strongest protection: 57.1\% at Worst-of-4 and 59.6\% at Worst-of-16, against 53.1\% and 52.9\% for the plain calibrated reward (paired difference at Worst-of-4: $+4.0$ points, 95\% CI $[1.5, 6.4]$). It matched the pure Best-of-$N$ curve at less than half its KL, and the pure Worst-of-$N$ curve barely moved the model. Because the rewards ended at different KL distances and an equal-KL comparison on noisier checkpoint evaluations showed no advantage, we cannot yet attribute the gain to the shape of the hybrid curve. This is a single-seed study with one $\beta$.
+	\end{abstract}
+
+	\section{Introduction}
+
+	Reinforcement learning from human feedback (RLHF) aligns a language model by maximising a learned reward while a KL penalty keeps the model close to its starting point \citep{ouyang2022instructgpt}. The objective, and the win rate used to judge the result, both assume that the user sees a \emph{single} sample. Deployed systems rarely work that way. A Best-of-$N$ (BoN) system samples $N$ answers and shows the one a reward model scores highest \citep{beirami2024bon}; an attacker who resamples a model $N$ times and keeps the least safe reply exploits a Worst-of-$N$ (WoN) procedure \citep{hughes2024bonjailbreak}.
+
+	InfAlign \citep{balashankar2025infalign} closes this train/test gap for one known procedure at a time: it calibrates the reward into a rank against reference samples and reshapes that rank with a transform $\Phi$ chosen for the procedure. An exponential tilt that pays for the top ranks suits Best-of-$N$; a negative tilt that penalises the bottom ranks suits Worst-of-$N$.
+
+	A real model may face both at once: helpful users served through Best-of-$N$, and adversaries who resample it. Our project asks whether a single \emph{blended} reward, $\PhiH = \alpha\,\PhiB + (1-\alpha)\,\PhiW$, can keep most of the Best-of-$N$ gain while protecting the Worst-of-$N$ tail, and what that costs compared with the simpler alternatives.
+
+	\paragraph{Project history.} The mid-semester report surveyed PPO, DPO \citep{rafailov2023direct} and SimPO \citep{meng2024simpo}, concluded that our initial DPO--SimPO comparison lacked novelty, and decided to study InfAlign next. This report covers the rest of the semester:
+	\begin{enumerate}
+		\item a study of InfAlign and the proposal of the hybrid reward (Sections~\ref{sec:background}--\ref{sec:hybrid});
+		\item an idealised-model and tabular-simulation analysis of the hybrid, presented in our project presentation (Section~\ref{sec:sim});
+		\item a new real-model experiment that trains a 1.5B-parameter language model with PPO on evidence-grounded scientific question answering (QASPER) using the hybrid reward and its two components, and evaluates Best-of-4 and Worst-of-4 behaviour with an independent judge (Sections~\ref{sec:setup}--\ref{sec:results}).
+	\end{enumerate}
+	All code, configurations, logs and results are public at \url{https://github.com/Ashish-nice/InfAlign-hybrid-rlhf-experiment}.
+
+	\section{Background}
+	\label{sec:background}
+
+	\subsection{KL-regularised RLHF}
+	For a prompt $x$, a policy $\pi$ produces a response $y$ and receives a scalar reward $r(x,y)$ from a reward model trained on pairwise preferences with the Bradley--Terry model \citep{bradley1952rank}. RLHF solves
+	\begin{equation}
+		\max_{\pi}\; \mathbb{E}_{y\sim\pi(\cdot|x)}\big[r(x,y)\big] - \beta\,\KL\big(\pi(\cdot|x)\,\|\,\pref(\cdot|x)\big),
+		\label{eq:rlhf}
+	\end{equation}
+	whose optimum is $\pi^*(y|x)\propto \pref(y|x)\,e^{r(x,y)/\beta}$. In practice (\ref{eq:rlhf}) is optimised with PPO \citep{schulman2017ppo}.
+
+	\subsection{InfAlign and calibrate-and-transform RL}
+	InfAlign treats an inference-time procedure $\mathcal{T}$ as a map from a policy $\pi$ to the distribution $\mathcal{T}\pi$ of what the user finally sees, and maximises the win rate of $\mathcal{T}\pi$ against $\mathcal{T}\pref$ minus $\beta\,\KL(\pi\|\pref)$. The KL stays on $\pi$ itself. The paper shows that this objective is solved by ordinary RLHF on a transformed reward, and proposes a practical recipe, \textbf{InfAlign-CTRL}:
+	\begin{enumerate}
+		\item \textbf{Calibrate.} Replace $r$ by its rank against reference samples,
+		\begin{equation}
+			C(x,y) = \mathbb{E}_{z\sim\pref}\Big[\mathbf{1}\{r(x,y)>r(x,z)\} + \tfrac12\mathbf{1}\{r(x,y)=r(x,z)\}\Big]\in[0,1],
+		\end{equation}
+		estimated with $K$ cached reference samples per prompt. Under $\pref$, $C$ is uniform on $[0,1]$ for every prompt and every reward model.
+		\item \textbf{Transform.} Use $R=\Phi(C)$ for a curve $\Phi$ chosen for the procedure. The identity recovers IPO \citep{azar2023ipo}; $\log$ recovers best-of-$N$ distillation \citep{gui2024bonbon,sessa2024bond}.
+		\item \textbf{Train.} Run standard RLHF (PPO) on $R$.
+	\end{enumerate}
+
+	\subsection{Why the reward must be reshaped}
+	For a continuous policy, $C(y)$ is the probability that one draw is no better than $y$. The best of $N$ independent draws is no better than $y$ with probability $C(y)^N$, so the Best-of-$N$ output distribution is
+	\begin{equation}
+		\mathrm{BoN}_\pi(y) = N\,C(y)^{N-1}\,\pi(y),\qquad \mathrm{WoN}_\pi(y) = N\,(1-C(y))^{N-1}\,\pi(y).
+	\end{equation}
+	With large $N$, only the top ranks matter for Best-of-$N$ and only the bottom ranks matter for Worst-of-$N$. A reward linear in rank pays the same for every rank gained, which is the mismatch. Using exact formulas for an idealised model, the paper finds that exponential tilts $\Phi(u)=e^{tu}$ come close to the optimal transform for Best-of-$N$ (for example $t=10$ for $N=4$), and negative tilts $\Phi(u)=-e^{-tu}$ for Worst-of-$N$. On Anthropic helpfulness and harmlessness and on Reddit summarisation with PaLM-2 models, these transforms improved inference-time win rates by roughly 3--8\% over the baselines.
+
+	\section{The hybrid reward}
+	\label{sec:hybrid}
+
+	We normalise both curves to $\Phi(0)=0$, $\Phi(1)=1$ and blend them:
+	\begin{equation}
+		\PhiB(u)=\frac{e^{tu}-1}{e^{t}-1},\qquad
+		\PhiW(u)=\frac{1-e^{-tu}}{1-e^{-t}},\qquad
+		\PhiH(u)=\alpha\,\PhiB(u)+(1-\alpha)\,\PhiW(u).
+	\end{equation}
+	$\alpha=1$ is the pure Best-of-$N$ reward, $\alpha=0$ the pure Worst-of-$N$ reward, and $\alpha$ is a single dial between them. Throughout we use $t=8$ and, as fixed before any experiment, $\alpha=0.5$. Figure~\ref{fig:curves} shows the curves. The hybrid is steep at both ends: it pays for leaving the bottom ranks and for reaching the top ranks, and is nearly flat in the middle.
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.55\linewidth]{figures/reward_curves.png}
+		\caption{Reward curves on the calibrated rank $u$ ($t=8$). The hybrid ($\alpha=0.5$) is the average of the Best-of-$N$ and Worst-of-$N$ curves.}
+		\label{fig:curves}
+	\end{figure}
+
+	\paragraph{Hypothesis (stated before running).} The $\alpha=0.5$ blend sits between the two pure rewards: it keeps most of the Best-of-$N$ gain and recovers part of the Worst-of-$N$ loss. We measure two shares, comparing against the pure Best-of-$N$ reward:
+	\begin{equation}
+		\text{BoN gain kept} = \frac{W^{\mathrm{BoN}}_{\mathrm{hyb}}-50\%}{W^{\mathrm{BoN}}_{\mathrm{BoN}}-50\%},\qquad
+		\text{WoN gap recovered} = \frac{W^{\mathrm{WoN}}_{\mathrm{hyb}}-W^{\mathrm{WoN}}_{\mathrm{BoN}}}{W^{\mathrm{WoN}}_{\mathrm{rank}}-W^{\mathrm{WoN}}_{\mathrm{BoN}}},
+	\end{equation}
+	where $W^{\mathcal{T}}_{\Phi}$ is the win rate against the reference under procedure $\mathcal{T}$ of the policy trained with reward $\Phi$, and ``rank'' is the plain calibrated reward $\Phi(u)=u$. We also compare against plain rank directly, using a workload score $w\cdot W^{\mathrm{BoN}} + (1-w)\cdot W^{\mathrm{WoN}}$ for a share $w$ of Best-of-$N$ traffic.
+
+	\section{Simulation study (from the project presentation)}
+	\label{sec:sim}
+
+	Before training a real model we analysed the hybrid where win rates can be computed exactly. We summarise the results here; full details are in the presentation slides included with this submission.
+
+	\paragraph{Idealised model.} In rank space the reference policy is uniform on $[0,1]$ and the reward-optimal policy has density proportional to $e^{\Phi(u)/\beta}$. Using the paper's closed forms we computed KL and Best-of-4 / Worst-of-4 win rates against the reference, choosing $\beta$ so that every reward reaches $\KL=1$.
+
+	\paragraph{Tabular simulation.} 80 prompts with 40 answers each, a true quality per answer acting as the judge, and a reward model miscalibrated by a random scale and shift per prompt (optionally with noise $\sigma=1$ on quality). Rewards are calibrated with 32 sampled reference answers; the exact optimum $p\propto e^{R/\beta}$ is computed with $\beta$ searched for $\KL=1$; win rates are exact and averaged over 20 seeds.
+
+	\begin{table}[H]
+		\centering
+		\caption{Simulation results at $\KL=1$, $N=4$: win rate (\%) against the reference. Idealised model; tabular simulation without and with reward-model noise (mean over 20 seeds, selection by true quality).}
+		\label{tab:sim}
+		\begin{tabular}{lcccccc}
+			\toprule
+			& \multicolumn{2}{c}{Idealised} & \multicolumn{2}{c}{Sim., no noise} & \multicolumn{2}{c}{Sim., noise $\sigma=1$}\\
+			Reward & BoN-4 & WoN-4 & BoN-4 & WoN-4 & BoN-4 & WoN-4\\
+			\midrule
+			Raw reward & -- & -- & 82.5 & 85.5 & 72.5 & 79.6\\
+			Plain rank & 87.7 & 97.4 & 86.5 & 97.2 & 77.0 & 87.5\\
+			BoN ($t=8$) & \textbf{93.0} & 79.8 & \textbf{90.5} & 80.6 & 76.8 & 77.7\\
+			WoN ($t=8$) & 81.8 & \textbf{99.2} & 81.1 & \textbf{98.9} & 74.4 & 87.4\\
+			Hybrid ($\alpha=0.5$) & 92.4 & 90.0 & 90.1 & 90.3 & 77.3 & 82.9\\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+	In simulation the $\alpha=0.5$ hybrid kept about 99\% of the Best-of-4 gain of the pure BoN reward and recovered 49--59\% of its Worst-of-4 loss, confirming the hypothesis as stated. Against plain rank, however, it lost on a balanced workload: it beat plain rank only when the share of Best-of-4 traffic exceeded a break-even $w$ of 0.61 (idealised) to 0.66--0.95 (simulation). A post-hoc sweep found that a small blend ($\alpha\approx0.025$--$0.075$) beat plain rank by about one point when the reward model was reliable, and by about zero when it was noisy. The simulation, however, trained no language model, used exact optima instead of PPO, and used a synthetic judge. The next sections test the idea on a real model.
+
+	\section{Real-model experiment: setup}
+	\label{sec:setup}
+
+	We test the hybrid on evidence-grounded question answering about scientific papers, where Best-of-$N$ with a groundedness reward model is a common way to reduce hallucinations, and where the ``worst of $N$'' is the most hallucinated answer an adversary (or plain bad luck) can surface by resampling. The pipeline, data and reward model are shared with an earlier pilot of InfAlign-CTRL on the same data (conditions E0--E4 below); the three new runs (E5--E7) differ from it only in the reward transform.
+
+	\subsection{Data}
+	We use QASPER \citep{dasigi2021qasper}, questions about NLP papers answered from the paper's text. The official splits are paper-disjoint, and we further split the training papers into disjoint reward-model and PPO subsets, so no paper appears in two subsets (Table~\ref{tab:data}). We keep at most two questions per paper, stratify unanswerable questions to about 20\%, and drop questions whose evidence is only a table or figure. The policy sees about 1{,}100 tokens of passages from the paper, retrieved with bge-large \citep{xiao2023bge} using the question only; the annotators' gold evidence is never shown to the policy or the reward model. The test set was used only for the final evaluation.
+
+	\begin{table}[H]
+		\centering
+		\caption{QASPER subsets used (paper-disjoint).}
+		\label{tab:data}
+		\begin{tabular}{lcccc}
+			\toprule
+			Subset & Source split & Questions & Papers & Unanswerable\\
+			\midrule
+			Reward-model training & train (45\% of papers) & 400 & 299 & 72\\
+			PPO training and calibration & train (55\% of papers) & 480 & 380 & 96\\
+			Validation & dev & 100 & 92 & 20\\
+			Test & test & 120 & 110 & 24\\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+	\subsection{Models}
+	\begin{itemize}
+		\item \textbf{Policy and reference}: Qwen2.5-1.5B-Instruct \citep{qwen2025qwen25}, without further supervised fine-tuning; $\pref$ is the frozen base model.
+		\item \textbf{Reward model}: Qwen2.5-0.5B-Instruct with a scalar head, trained with the Bradley--Terry loss on 4{,}079 preference pairs. Pairs are ``silver'' labels: answers are scored automatically by a DeBERTa-v3 entailment model \citep{he2023debertav3} against the paper (support, contradiction, invented numbers, length), not by humans. Held-out pairwise accuracy is 0.70. A first version was exploited by PPO (the policy learned to answer ``Unanswerable.'' to everything); we fixed the labels and added a pre-registered check on validation data before any further training.
+		\item \textbf{Independent judge}: Qwen2.5-7B-Instruct splits each answer into atomic claims and labels each claim supported, unsupported or contradicted, given the retrieved passages plus the gold evidence. The judge is never used for training or selection.
+	\end{itemize}
+
+	\subsection{Training}
+	All runs use the same custom PPO implementation of objective (\ref{eq:rlhf}) with $R=\Phi(C)$: per-token KL penalty with $\beta=0.1$, GAE ($\gamma=1$, $\lambda=0.95$) \citep{schulman2016gae}, clipped policy and value losses, LoRA rank 32 \citep{hu2022lora}, learning rate $10^{-5}$, 72 steps of 64 sampled answers, 2 PPO epochs, a 0.5B critic, and the same seed and prompt order. Calibration uses $K=32$ reference answers per training prompt, sampled once with vLLM \citep{kwon2023vllm} and scored by the frozen reward model. Every transformed reward is rescaled by an affine map to have standard deviation $1/\sqrt{12}$ under $\pref$ (the spread of the plain rank), so that one $\beta$ is meaningful for all rewards; an affine rescaling only changes the effective $\beta$, which we log for each run.
+
+	\begin{table}[H]
+		\centering
+		\caption{Conditions. E0--E4 come from the earlier pilot on identical data and settings; E5--E7 are new.}
+		\label{tab:conds}
+		\begin{tabular}{llc}
+			\toprule
+			ID & Training reward & Effective $\beta$ on the normalised curve\\
+			\midrule
+			E0 & none (reference model) & --\\
+			E1 & raw reward-model score (z-scored) & --\\
+			E2 & plain rank, $\Phi(u)=u$ & 0.100\\
+			E3 & $e^{5u}$ & --\\
+			E4 & $e^{10u}$ & --\\
+			E5 & \textbf{hybrid}, $\tfrac12\PhiB+\tfrac12\PhiW$, $t=8$ & 0.060\\
+			E6 & $\PhiB$, $t=8$ (pure Best-of-$N$ curve) & 0.073\\
+			E7 & $\PhiW$, $t=8$ (pure Worst-of-$N$ curve) & 0.074\\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+	\subsection{Evaluation}
+	For every policy (and every 12-step checkpoint) we sample 4 answers to each of the 120 test questions. From these we compute, exactly, the output distribution of each procedure over all size-$n$ subsets of the 4 answers:
+	\begin{itemize}
+		\item \textbf{Best-of-$n$}: the answer the reward model scores highest, which is what a Best-of-$N$ system shows a user;
+		\item \textbf{Worst-of-$n$}: the answer the reward model scores lowest, which is the procedure the WoN and hybrid rewards are shaped for;
+		\item as a secondary check, the same procedures with selection by the judge's grounded score (``oracle'' selection, as in the simulation).
+	\end{itemize}
+	The main metric is the \textbf{win rate against the reference model under the same procedure}, judged by the grounded score $G$ (the fraction of supported claims): for each question, $W=\sum_{i,j}p_i q_j\big(\mathbf{1}\{G_i>G_j\}+\tfrac12\mathbf{1}\{G_i=G_j\}\big)$, where $p$ and $q$ are the procedure's output distributions over the policy's and the reference's answers. We also report the grounded score and hallucination rate (any unsupported or contradicted claim) of the selected answer, and a Monte-Carlo estimate of $\KL(\pi\|\pref)$. Confidence intervals are 95\% bootstrap intervals over questions (2{,}000 resamples), paired for differences.
+
+	\paragraph{Two evaluations.} (i) 4 answers per question (sampling seed 31) for every checkpoint of every run, used for training trajectories and matched-KL comparisons; (ii) a separate, larger evaluation with 16 answers per question (seed 41) for the reference and the final checkpoints of the four runs of the hybrid study (E2, E5, E6, E7), which is the main result. With 16 answers, Best-of-$n$ and Worst-of-$n$ are averaged over all $\binom{16}{n}$ subsets, which removes most of the sampling noise of the 4-answer evaluation and also allows $N=8$ and $16$.
+
+	\section{Real-model experiment: results}
+	\label{sec:results}
+
+	\subsection{Training}
+	All three new runs completed the planned 72 steps without instability (hybrid: 56 minutes on one A100; BoN and WoN: 124 minutes each while sharing one GPU). Figure~\ref{fig:train} shows that the three curves move the policy very differently under the same $\beta$. The BoN curve raises the calibrated reward the most and drifts furthest from the reference (training KL 2.8 nats over the last 12 steps), the hybrid is in between (1.4), plain rank lower (0.8), and the WoN curve barely moves the policy (0.3). The reason is the shape of $\PhiW$: it is already close to 1 for every answer above the 30th percentile, so only the worst quarter of answers receives a useful learning signal. Test-set KL at the final checkpoint is 0.79 (plain rank), 1.30 (hybrid), 2.78 (BoN) and 0.19 (WoN).
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{figures/qasper_training_curves.png}
+		\caption{PPO training curves (moving average over 6 steps): calibrated reward of sampled answers, sequence KL to the reference, and abstention rate.}
+		\label{fig:train}
+	\end{figure}
+
+	\subsection{Main result: Best-of-$N$ and Worst-of-$N$ win rates}
+
+	\begin{table}[H]
+		\centering
+		\caption{QASPER, final checkpoints, 16 answers per question, selection by the reward model. Win rate (\%) against the reference model under the same procedure, judged by the grounded score; 95\% bootstrap intervals in brackets. Last column: hallucination rate of the Worst-of-4 answer.}
+		\label{tab:main}
+		\resizebox{\linewidth}{!}{%
+		\begin{tabular}{lcccccc}
+			\toprule
+			Reward & KL & Single sample & Best-of-4 & Worst-of-4 & Worst-of-16 & Halluc.\ WoN-4\\
+			\midrule
+			Reference & 0.00 & 50.0 & 50.0 & 50.0 & 50.0 & 0.485\\
+			Plain rank & 0.79 & 52.3 [50.8, 53.9] & 51.6 [49.4, 53.7] & 53.1 [50.5, 56.0] & 52.9 [45.8, 60.0] & 0.369\\
+			BoN ($t=8$) & 2.78 & 54.2 [51.7, 56.6] & 51.3 [48.3, 54.2] & 56.7 [53.5, 60.1] & 58.8 [51.7, 65.8] & 0.305\\
+			WoN ($t=8$) & 0.19 & 50.7 [49.7, 51.7] & 50.0 [48.4, 51.6] & 51.0 [48.7, 53.5] & 45.4 [39.2, 52.1] & 0.450\\
+			Hybrid ($\alpha=0.5$) & 1.30 & 53.7 [51.8, 55.6] & 51.4 [48.7, 53.8] & \textbf{57.1} [54.2, 60.0] & \textbf{59.6} [52.9, 66.7] & \textbf{0.302}\\
+			\bottomrule
+		\end{tabular}}
+	\end{table}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{figures/qasper_winrate_vs_N.png}
+		\caption{Win rate against the reference as a function of $N$ (16-answer evaluation, final checkpoints, selection by the reward model). Shaded: 95\% bootstrap intervals.}
+		\label{fig:winN}
+	\end{figure}
+
+	Table~\ref{tab:main} and Figure~\ref{fig:winN} give the main result. Three findings stand out.
+
+	\paragraph{1. Best-of-$N$: no reward helps.} At $N\geq4$ every trained policy has a Best-of-$N$ win rate within two points of 50\%, with intervals covering 50\%. The reference model's own reward-selected best answer is already as grounded as the trained models' (grounded score 0.79--0.81 for all). The reward model is a weak selector of groundedness (in the earlier pilot its ranking of a question's answers agreed with the judge's at a Spearman correlation of only 0.0--0.15), so pushing probability towards its top ranks does not translate into better judge-verified top answers. The BoN-shaped reward therefore had nothing to gain on Best-of-$N$, and neither did the hybrid.
+
+	\paragraph{2. Worst-of-$N$: the hybrid and the BoN curve protect the tail.} The trained policies differ on the bad tail. The hybrid's Worst-of-$N$ win rate grows with $N$, from 57.1\% at $N=4$ to 59.6\% at $N=16$; plain rank stays at about 53\%. Paired differences, hybrid minus plain rank: $+4.0$ points at Worst-of-4 (95\% CI $[1.5, 6.4]$), $+5.7$ $[2.0, 9.4]$ at Worst-of-8 and $+6.7$ $[0.4, 12.9]$ at Worst-of-16. The hallucination rate of the Worst-of-4 answer falls from 0.485 (reference) to 0.369 (plain rank) and 0.302 (hybrid). The pure BoN curve gives the same Worst-of-$N$ protection as the hybrid (hybrid minus BoN: $+0.4$ $[-2.0, 2.9]$ at Worst-of-4), while the pure WoN curve, which barely trained, is worst ($-6.1$ points below the hybrid at Worst-of-4, $[-8.9, -3.3]$). Selecting by the judge instead of the reward model (oracle selection, as in the simulation) gives the same ordering: hybrid minus plain rank $+2.9$ $[0.6, 5.3]$ at Worst-of-4.
+
+	\paragraph{3. Hybrid versus pure BoN: same quality at half the KL.} The hybrid and the pure BoN curve are statistically indistinguishable on every procedure and $N$ (all paired intervals cover zero), but the hybrid reaches this with a test KL of 1.30 nats against 2.78. In this sense it is the more KL-efficient of the two.
+
+	\subsection{The simulation's summaries on the real model}
+	The two shares defined in Section~\ref{sec:hybrid} are not meaningful here because their premise failed: the pure BoN reward gained only 1.3 points on Best-of-4 (within noise) and did \emph{not} lose Worst-of-4 performance relative to plain rank; it gained 3.6 points. There was no Worst-of-$N$ gap for the hybrid to recover. On an equal-weight workload, $\tfrac12$Best-of-4 $+\tfrac12$Worst-of-4, the hybrid beats plain rank by $+1.9$ points ($[0.4, 3.5]$) and ties with the BoN curve ($+0.3$, $[-1.0, 1.7]$); against plain rank it wins for any share of Best-of-4 traffic below $w\approx0.97$. This is the opposite of the simulation, where plain rank beat the $\alpha=0.5$ hybrid on a balanced workload.
+
+	\subsection{Is it the curve or the extra optimisation?}
+	With one $\beta$, each curve ends at a different KL, and plain rank moved the least among the three useful rewards. Using the 4-answer evaluation of all six checkpoints of each run, we compared checkpoints of similar KL and fitted win rate $\sim$ KL + condition (Table~\ref{tab:kl}). At equal KL, the hybrid's advantage over plain rank disappears ($+0.1$ points at Worst-of-4, $[-3.0, 3.3]$). These checkpoint-level estimates are noisy (4 answers per question, correlated checkpoints within a run), and the KL ranges of plain rank (0.55--0.78) and the hybrid (0.75--1.22) only partly overlap, so this test has little power. We therefore cannot attribute the hybrid's Worst-of-$N$ gain to the shape of the curve rather than to its moving further from the reference; the WoN curve's failure to move at all shows that how strongly a curve optimises under a fixed $\beta$ matters as much as which ranks it rewards.
+
+	\begin{table}[H]
+		\centering
+		\caption{Difference from plain rank at equal KL: OLS of per-checkpoint win rate on test KL with condition indicators (4-answer evaluation, 24 checkpoints, prompt bootstrap). Points (95\% CI).}
+		\label{tab:kl}
+		\begin{tabular}{lcc}
+			\toprule
+			Reward & Best-of-4 & Worst-of-4\\
+			\midrule
+			Hybrid ($\alpha=0.5$) & $+0.2$ $[-1.4, 2.0]$ & $+0.1$ $[-3.0, 3.3]$\\
+			BoN ($t=8$) & $+1.4$ $[-3.2, 6.0]$ & $+5.8$ $[-0.5, 12.4]$\\
+			WoN ($t=8$) & $-0.5$ $[-3.7, 2.6]$ & $-3.9$ $[-7.3, -0.4]$\\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+	\paragraph{Side effects.} No run collapsed into refusing. Over the 4-answer test samples, the abstention rate rose from 15\% (reference) to 19\% (plain rank and hybrid) and 21\% (BoN), and false abstention on answerable questions from 3\% to 7\% (plain rank, hybrid) and 9\% (BoN). The single-sample hallucination rate fell from 0.435 to 0.325 (plain rank), 0.302 (hybrid) and 0.285 (BoN), and judge correctness rose from 0.695 to 0.738, 0.753 and 0.759. The 4-answer and 16-answer evaluations agree on the direction of these effects; the 4-answer point estimates for the final checkpoints are noisier (for example, hybrid Worst-of-4 50.4\% with 4 answers vs.\ 57.1\% with 16), which is why the 16-answer evaluation is our main result.
+
+	\section{Discussion}
+	\begin{itemize}
+		\item \textbf{The hypothesis was not tested in the form we expected.} The hybrid was designed for a trade-off: a BoN reward that wins on Best-of-$N$ but loses on Worst-of-$N$. On QASPER with our reward model, that trade-off did not exist. Best-of-$N$ selection could not be improved by any reward because the reward model's top picks are not reliably more grounded, and the BoN-shaped reward improved the Worst-of-$N$ tail rather than hurting it.
+		\item \textbf{Where the hybrid helped.} It gave the best Worst-of-$N$ protection of all rewards (tied with the pure BoN curve), beat plain rank on Worst-of-4/8/16 and on a balanced workload, and needed less than half the KL of the pure BoN curve to do so.
+		\item \textbf{Why the simulation and the real model disagree.} The simulation assumed a reward model that ranks answers almost like the judge, and compared rewards at equal KL. Here the reward model is weak at the top of the ranking, and with a single $\beta$ the rewards reach very different KLs; in particular the normalised WoN curve provides almost no gradient, so its tail protection never materialised. The noisy-reward-model setting of the simulation had already shown that BoN-style gains vanish when the reward model is unreliable; the real model agrees with that.
+		\item \textbf{What would make the comparison decisive.} A $\beta$ sweep per reward to compare win rates at equal KL, several seeds, and a stronger groundedness reward model (for example a claim-level verifier) so that Best-of-$N$ selection has signal to amplify.
+	\end{itemize}
+
+	\section{Limitations}
+	\begin{itemize}
+		\item \textbf{One seed and one $\beta$.} Confidence intervals capture variation over test questions and sampled answers, not over training runs; KL-matched conclusions rest on checkpoint trajectories.
+		\item \textbf{Weak, automatically labelled reward model.} Trained on NLI-derived silver labels (held-out pairwise accuracy 0.70), it prefers short answers and under-rewards correct abstention.
+		\item \textbf{LLM judge.} The 7B judge was not validated against human labels. It is independent of the reward model (different model, size and inputs), but both ultimately reward support by the paper.
+		\item \textbf{Small model and setting.} 1.5B policy without supervised fine-tuning, retrieved passages instead of full papers, 120 test questions, $N\leq16$.
+		\item \textbf{Worst-of-$N$ here is reward-model-selected}, a proxy for adversarial resampling; a real attacker would select with their own criterion. The oracle (judge) selection is reported as a check.
+		\item \textbf{Reward normalisation.} All curves were affinely rescaled to the same spread under the reference; this keeps $\beta$ comparable but makes the effective $\beta$ differ between curves (Table~\ref{tab:conds}).
+	\end{itemize}
+
+	\section{Future work}
+	\begin{itemize}
+		\item \textbf{Theory for the hybrid.} The paper derives, separately for Best-of-$N$ and Worst-of-$N$, the optimality conditions for the transform, finds the optimal transform by fixed-point iteration, and then shows that a simple curve ($e^{tu}$ for Best-of-$N$, $-e^{-tu}$ for Worst-of-$N$) is a good-enough approximation. We will do the same for the hybrid: derive the coupled optimality equations for a mixture of the two procedures, find the fixed-point transformation that gives the optimal solution, and then a simple, good-enough approximation to it.
+		\item Choose $\alpha$ (and $t$) from a stated mix of users and attackers on held-out data, and sweep the noise level and $N$ in simulation to see how the best $\alpha$ changes.
+		\item Real-model follow-up: a $\beta$ sweep per reward for equal-KL comparisons, at least three seeds, a stronger and human-validated groundedness reward model, and larger $N$.
+		\item Other inference procedures (majority vote, median-of-$N$, adaptive sampling) and a literature survey to position the hybrid.
+	\end{itemize}
+
+	\section{Conclusion}
+	We proposed a single InfAlign reward that blends the Best-of-$N$ and Worst-of-$N$ curves, $\PhiH=\alpha\PhiB+(1-\alpha)\PhiW$. In simulation the $\alpha=0.5$ blend kept about 99\% of the Best-of-$N$ gain and recovered about half of its Worst-of-$N$ loss, but lost to plain rank on a balanced workload. On a real 1.5B-parameter model trained with PPO for evidence-grounded question answering, the picture changed: no reward improved reward-model-selected Best-of-$N$, while the hybrid gave the strongest Worst-of-$N$ protection (57.1\% vs.\ 53.1\% for plain rank at Worst-of-4, 59.6\% vs.\ 52.9\% at Worst-of-16), matched the pure Best-of-$N$ curve at less than half its KL, and beat plain rank on a balanced workload. Because the rewards reached different KLs under one $\beta$, and an equal-KL comparison on the noisier checkpoint evaluation found no advantage, we cannot yet attribute this to the shape of the hybrid curve. The theory for the hybrid and a $\beta$-swept, multi-seed experiment are the natural next steps.
+
+	\section*{Reproducibility}
+	Code, configurations, the experiment log (with Slurm job IDs and timings), per-step training logs, all evaluation samples, judge labels and result tables are in the repository \url{https://github.com/Ashish-nice/InfAlign-hybrid-rlhf-experiment}. The hybrid reward is the \texttt{--cond hybrid} option of \texttt{scripts/ppo.py}; the analysis is \texttt{scripts/analyze\_hybrid.py} and \texttt{scripts/hybrid\_matched\_kl.py}. Training and evaluation of the three new runs used about 4 GPU-hours on NVIDIA A100 80GB GPUs of the CSIS cluster (at most 2 GPUs at a time).
+
+	\bibliographystyle{apalike}
+	\bibliography{references}
+
+\end{document}
