@@ -41,7 +41,8 @@ def main():
             page = K.new_slide(out, tmpl, title, num, total)
             draw(page)
     out.set_metadata(orig.metadata)
-    out.save(OUT, garbage=3, deflate=True)
+    out.subset_fonts()
+    out.save(OUT, garbage=4, deflate=True, deflate_fonts=True, use_objstms=1)
     print("wrote", OUT, "pages", total)
 
 
