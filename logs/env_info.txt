@@ -1,0 +1,38 @@
+## env laama
+Python 3.10.19
+accelerate==1.14.0
+datasets==5.0.1
+numpy==1.26.4
+pandas==2.3.3
+peft==0.21.0
+safetensors==0.8.0
+tokenizers==0.22.2
+torch==2.6.0+cu124
+transformers==5.15.1
+trl==1.14.0
+## env infalign-vllm
+Python 3.11.18
+matplotlib==3.11.2
+numpy==2.2.6
+pandas==3.1.1
+safetensors==0.8.0
+tokenizers==0.22.2
+torch==2.7.1
+transformers==4.56.2
+vllm==0.10.1.1
+xgrammar==0.1.21
+## models
+/scratch/users/goel/infalign/models/Qwen2.5-1.5B-Instruct sha256(model.safetensors, first 1GB)=b15fd0ff9a843583
+/scratch/users/goel/infalign/models/Qwen2.5-0.5B-Instruct sha256(model.safetensors, first 1GB)=fdf756fa7fcbe740
+Qwen--Qwen2.5-7B-Instruct revision=a09a35458c702b33eeacc393d103063234e8bc28
+MoritzLaurer--DeBERTa-v3-base-mnli-fever-anli revision=6f5cf0a2b59cabb106aca4c287eed12e357e90eb
+BAAI--bge-large-en-v1.5 revision=d4aa6901d3a41ba39fb536a557fa166f842b0e09
+## dataset
+206d05a86672dc330a47de4ff95eb0042d5ce0c74a84885bc3d15c36ae67b86e  /scratch/users/goel/infalign/qasper/test.parquet
+9af08092ee26c4f700202c1f90d1592b662926f23f3a308a10ff0a53345e37fe  /scratch/users/goel/infalign/qasper/train.parquet
+089781b91c337d348dd9e8b57cc8adc100ed2d9cab84a6127402bcccf1559222  /scratch/users/goel/infalign/qasper/validation.parquet
+allenai/qasper parquet (refs/convert/parquet), QASPER v0.3
+## hardware
+Slurm cluster csis_cluster1; nodes: 2x A100 80GB PCIe, 2x EPYC 7742, 240GB; driver 570.158.01
+Qwen2.5-1.5B-Instruct commit=989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+Qwen2.5-0.5B-Instruct commit=7ae557604adf67be50417f59c2c2f167def9a775

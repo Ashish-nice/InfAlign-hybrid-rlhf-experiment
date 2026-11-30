@@ -1,0 +1,16 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 5149.47it/s]
+trainable params: 36,929,536 || all params: 1,580,643,840 || trainable%: 2.3364
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  55%|█████▌    | 161/291 [00:00<00:00, 1597.85it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1763.56it/s]
+[transformers] [1mQwen2ForTokenClassification LOAD REPORT[0m from: /scratch/users/goel/infalign/models/rm_groundedness
+Key        | Status  | 
+-----------+---------+-
+score.bias | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 6496.98it/s]
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{"step": 1, "rm_score": -0.0005, "calibrated_C": 0.5989, "reward": 0.5329, "kl_seq": 0.0, "kl_tok": 0.0, "resp_len": 44.0625, "abstain_rate": 0.0312, "truncated_frac": 0.0312, "pg_loss": -0.0658, "v_loss": 0.0298, "entropy": 0.7575, "clipfrac": 0.0183, "approx_kl": 0.002, "p_gn": 0.919, "c_gn": 21.2389, "vclipfrac": 0.0, "value_mean": 0.0, "return_mean": 0.1866, "t_gen": 25.6162, "t_step": 105.9563, "peak_mem_gb": 16.7824, "elapsed_min": 1.766}
+{"step": 2, "rm_score": 0.3004, "calibrated_C": 0.6072, "reward": 0.4899, "kl_seq": 0.2029, "kl_tok": 0.0076, "resp_len": 26.6094, "abstain_rate": 0.0625, "truncated_frac": 0.0156, "pg_loss": -0.0048, "v_loss": 0.0251, "entropy": 0.8051, "clipfrac": 0.0322, "approx_kl": 0.004, "p_gn": 1.2904, "c_gn": 14.8726, "vclipfrac": 0.0, "value_mean": 0.1936, "return_mean": 0.3193, "t_gen": 22.0543, "t_step": 104.1071, "peak_mem_gb": 20.974, "elapsed_min": 3.5011}
+{"step": 3, "rm_score": 0.08, "calibrated_C": 0.5916, "reward": 0.5654, "kl_seq": 0.7953, "kl_tok": 0.0404, "resp_len": 19.6719, "abstain_rate": 0.0781, "truncated_frac": 0.0156, "pg_loss": -0.0587, "v_loss": 0.0122, "entropy": 0.6784, "clipfrac": 0.024, "approx_kl": 0.0028, "p_gn": 1.6817, "c_gn": 14.3632, "vclipfrac": 0.0, "value_mean": 0.3412, "return_mean": 0.4283, "t_gen": 17.7644, "t_step": 95.3765, "peak_mem_gb": 20.6088, "elapsed_min": 5.0907}
+{"step": 4, "rm_score": 0.0812, "calibrated_C": 0.5559, "reward": 0.4918, "kl_seq": 0.5055, "kl_tok": 0.0199, "resp_len": 25.3438, "abstain_rate": 0.0312, "truncated_frac": 0.0156, "pg_loss": 0.0066, "v_loss": 0.0203, "entropy": 0.7032, "clipfrac": 0.0247, "approx_kl": 0.0017, "p_gn": 1.1586, "c_gn": 10.3079, "vclipfrac": 0.0, "value_mean": 0.4261, "return_mean": 0.4195, "t_gen": 15.9694, "t_step": 93.2074, "peak_mem_gb": 20.4274, "elapsed_min": 6.6442}

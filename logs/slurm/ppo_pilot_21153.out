@@ -1,0 +1,17 @@
+host=csis.cn2 job=21153 gpu=1 start=2026-11-29T01:47:56+05:30
+NVIDIA A100 80GB PCIe, 14 MiB
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 5025.91it/s]
+trainable params: 36,929,536 || all params: 1,580,643,840 || trainable%: 2.3364
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 169/291 [00:00<00:00, 1672.44it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1632.20it/s]
+[transformers] [1mQwen2ForTokenClassification LOAD REPORT[0m from: /scratch/users/goel/infalign/models/rm_groundedness
+Key        | Status  | 
+-----------+---------+-
+score.bias | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 5152.01it/s]
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{"step": 1, "rm_score": 0.0987, "calibrated_C": 0.4216, "reward": 0.4216, "kl_seq": 0.0, "kl_tok": 0.0, "resp_len": 54.9219, "abstain_rate": 0.0469, "truncated_frac": 0.125, "pg_loss": -0.021, "v_loss": 7.9445, "entropy": 1.7079, "clipfrac": 0.0668, "approx_kl": 0.0097, "p_gn": 0.9444, "c_gn": 287.7488, "vclipfrac": 0.9312, "value_mean": 2.4173, "return_mean": 2.0227, "t_gen": 11.4045, "t_step": 47.4295, "peak_mem_gb": 16.7824, "elapsed_min": 0.7905}
+{"step": 2, "rm_score": 0.084, "calibrated_C": 0.3589, "reward": 0.3589, "kl_seq": 0.0647, "kl_tok": 0.001, "resp_len": 66.1719, "abstain_rate": 0.0156, "truncated_frac": 0.1719, "pg_loss": -0.0128, "v_loss": 3.8064, "entropy": 2.0304, "clipfrac": 0.0459, "approx_kl": 0.0054, "p_gn": 0.888, "c_gn": 97.8687, "vclipfrac": 0.9335, "value_mean": 2.2926, "return_mean": 1.8376, "t_gen": 11.3249, "t_step": 48.5226, "peak_mem_gb": 20.974, "elapsed_min": 1.5992}
+slurmstepd: error: *** JOB 21153 ON csis.cn2 CANCELLED AT 2026-11-29T01:50:27 ***

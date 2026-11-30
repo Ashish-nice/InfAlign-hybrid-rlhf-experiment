@@ -1,0 +1,16 @@
+host=csis.cn2 job=21142 gpu=1 start=2026-11-29T01:19:56+05:30
+NVIDIA A100 80GB PCIe, 14 MiB
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Traceback (most recent call last):
+  File "/nfs_home/users/goel/experiments/InfAlign_with_BoN/scripts/prep_data.py", line 183, in <module>
+    main()
+  File "/nfs_home/users/goel/experiments/InfAlign_with_BoN/scripts/prep_data.py", line 117, in main
+    renc = AutoModel.from_pretrained(rpath, torch_dtype=torch.float16).cuda().eval()
+  File "/nfs_home/users/goel/.conda/envs/laama/lib/python3.10/site-packages/transformers/models/auto/auto_factory.py", line 402, in from_pretrained
+    return model_class.from_pretrained(
+  File "/nfs_home/users/goel/.conda/envs/laama/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4348, in from_pretrained
+    loading_info, disk_offload_index = cls._load_pretrained_model(model, state_dict, checkpoint_files, load_config)
+  File "/nfs_home/users/goel/.conda/envs/laama/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4470, in _load_pretrained_model
+    file_pointer = safe_open(file, framework="pt", device=device, backend=backend)
+MemoryError: Cannot allocate memory (os error 12)
+end=2026-11-29T01:20:06+05:30 rc=1

@@ -1,0 +1,12 @@
+{
+ "base": "/scratch/users/goel/infalign/models/Qwen2.5-0.5B-Instruct",
+ "lr": 1e-05,
+ "epochs": 2,
+ "pairs_per_step": 16,
+ "micro_pairs": 4,
+ "warmup": 20,
+ "weight_decay": 0.0,
+ "max_len": 2048,
+ "seed": 0,
+ "grad_clip": 1.0
+}

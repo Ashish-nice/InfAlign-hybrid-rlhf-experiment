@@ -1,0 +1,40 @@
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:02,  2.74it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:00<00:00, 18.86it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:20<00:00, 18.86it/s]Fetching 8 files: 100%|██████████| 8/8 [00:36<00:00,  6.36s/it]Fetching 8 files: 100%|██████████| 8/8 [00:36<00:00,  4.55s/it]
+downloaded Qwen/Qwen2.5-1.5B-Instruct /scratch/users/goel/infalign/models/Qwen2.5-1.5B-Instruct
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:02,  3.20it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:01<00:00,  3.86it/s]Fetching 8 files: 100%|██████████| 8/8 [00:11<00:00,  1.84s/it]Fetching 8 files: 100%|██████████| 8/8 [00:11<00:00,  1.39s/it]
+downloaded Qwen/Qwen2.5-0.5B-Instruct /scratch/users/goel/infalign/models/Qwen2.5-0.5B-Instruct
+/scratch/users/goel/infalign/models/Qwen2.5-0.5B-Instruct:
+total 976200
+drwxrwxr-x. 3 goel goel      4096 Nov 29 01:18 .
+drwxrwxr-x. 4 goel goel      4096 Nov 29 01:18 ..
+drwxrwxr-x. 3 goel goel      4096 Nov 29 01:18 .cache
+-rw-rw-r--. 1 goel goel       659 Nov 29 01:18 config.json
+-rw-rw-r--. 1 goel goel       242 Nov 29 01:18 generation_config.json
+-rw-rw-r--. 1 goel goel     11343 Nov 29 01:18 LICENSE
+-rw-rw-r--. 1 goel goel   1671839 Nov 29 01:18 merges.txt
+-rw-rw-r--. 1 goel goel 988097824 Nov 29 01:18 model.safetensors
+-rw-rw-r--. 1 goel goel      7305 Nov 29 01:18 tokenizer_config.json
+-rw-rw-r--. 1 goel goel   7031645 Nov 29 01:18 tokenizer.json
+-rw-rw-r--. 1 goel goel   2776833 Nov 29 01:18 vocab.json
+
+/scratch/users/goel/infalign/models/Qwen2.5-1.5B-Instruct:
+total 3026368
+drwxrwxr-x. 3 goel goel       4096 Nov 29 01:18 .
+drwxrwxr-x. 4 goel goel       4096 Nov 29 01:18 ..
+drwxrwxr-x. 3 goel goel       4096 Nov 29 01:17 .cache
+-rw-rw-r--. 1 goel goel        660 Nov 29 01:17 config.json
+-rw-rw-r--. 1 goel goel        242 Nov 29 01:17 generation_config.json
+-rw-rw-r--. 1 goel goel      11343 Nov 29 01:17 LICENSE
+-rw-rw-r--. 1 goel goel    1671839 Nov 29 01:17 merges.txt
+-rw-rw-r--. 1 goel goel 3087467144 Nov 29 01:18 model.safetensors
+-rw-rw-r--. 1 goel goel       7305 Nov 29 01:17 tokenizer_config.json
+-rw-rw-r--. 1 goel goel    7031645 Nov 29 01:17 tokenizer.json
+-rw-rw-r--. 1 goel goel    2776833 Nov 29 01:17 vocab.json
+
+/scratch/users/goel/infalign/qasper:
+total 25600
+drwxrwxr-x. 2 goel goel     4096 Nov 29 01:18 .
+drwxrwxr-x. 8 goel goel     4096 Nov 29 01:18 ..
+-rw-rw-r--. 1 goel goel  7074873 Nov 29 01:18 test.parquet
+-rw-rw-r--. 1 goel goel 14374550 Nov 29 01:18 train.parquet
+-rw-rw-r--. 1 goel goel  4749127 Nov 29 01:18 validation.parquet

@@ -1,0 +1,49 @@
+host=csis.cn2 job=21157 gpu=1 start=2026-11-29T01:58:34+05:30
+NVIDIA A100 80GB PCIe, 14 MiB
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 138/291 [00:00<00:00, 1368.43it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 2353.20it/s]
+2026-11-29T01:58:57 [rm] RM validation: {"n_candidates": 852, "n_pairs": 893, "spearman_rm_vs_silver": 0.45709705182884575, "spearman_rm_vs_length_nonabstain": -0.30494228539182533, "spearman_silver_vs_length_nonabstain": -0.13288461113740904, "pairwise_acc": 0.7760358342665173, "pairwise_acc_answer": [0.7496522948539638, 719], "pairwise_acc_abstain": [0.8850574712643678, 174], "pairwise_acc_silver_gap_ge_0.5": [0.8833746898263027, 403], "acc_when_chosen_is_longer": [0.6008583690987125, 233], "gate_abstain_beats_ref_answers_on_answerable_with_evidence": [0.99375, 60], "gate_mean_rm_abstain_minus_median_answer_answerable": 6.48929697672526, "abstain_beats_answers_on_unanswerable": [0.9777777777777779, 18]}
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 6509.44it/s]
+2026-11-29T02:00:43 [rm] silver labels rm: 400 questions, 3657 candidates, 4079 pairs (abstain-involving 1929); mean words chosen=22.6 rejected=23.6
+2026-11-29T02:01:09 [rm] silver labels val: 100 questions, 927 candidates, 998 pairs (abstain-involving 428); mean words chosen=22.3 rejected=25.9
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5846.51it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: /scratch/users/goel/infalign/models/Qwen2.5-0.5B-Instruct
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+2026-11-29T02:01:49 [rm] RM training: 4079 train pairs, 998 val pairs, 510 steps; val acc before training=0.460
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{"step": 25, "loss": 0.527109868824482, "grad_norm": 114.5, "lr": 9.99743108100344e-06}
+{"step": 50, "loss": 0.8755288571119308, "grad_norm": 137.0, "lr": 9.907795784955327e-06}
+{"step": 75, "loss": 0.6556853353977203, "grad_norm": 101.5, "lr": 9.692342110248802e-06}
+{"step": 100, "loss": 0.5455490276217461, "grad_norm": 33.75, "lr": 9.356593520616948e-06}
+{"step": 125, "loss": 0.7916725873947144, "grad_norm": 118.0, "lr": 8.90915741234015e-06}
+{"step": 150, "loss": 0.3572024032473564, "grad_norm": 70.5, "lr": 8.361504451306585e-06}
+{"step": 175, "loss": 0.33900173008441925, "grad_norm": 41.0, "lr": 7.727674506052744e-06}
+{"step": 200, "loss": 0.4129956141114235, "grad_norm": 49.75, "lr": 7.023916715611969e-06}
+{"step": 225, "loss": 0.307152584195137, "grad_norm": 67.5, "lr": 6.268272919547537e-06}
+{"step": 250, "loss": 0.41236061975359917, "grad_norm": 79.0, "lr": 5.480115129538409e-06}
+2026-11-29T02:09:37 [rm] RM epoch 1: val pairwise acc=0.669 by type={'answer': (0.7263157894736842, 570), 'abstain': (0.5934579439252337, 428)} (468s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.31s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.31s/it]
+{"step": 275, "loss": 0.7852574288845062, "grad_norm": 237.0, "lr": 4.679648900096436e-06}
+{"step": 300, "loss": 0.3718904182314873, "grad_norm": 102.0, "lr": 3.887395330218429e-06}
+{"step": 325, "loss": 0.2558782175183296, "grad_norm": 73.5, "lr": 3.12366497560313e-06}
+{"step": 350, "loss": 0.2014439981430769, "grad_norm": 62.25, "lr": 2.408037158447375e-06}
+{"step": 375, "loss": 0.311209537088871, "grad_norm": 81.5, "lr": 1.7588580234610592e-06}
+{"step": 400, "loss": 0.2043330054730177, "grad_norm": 64.5, "lr": 1.1927702081543279e-06}
+{"step": 425, "loss": 0.5150467492640018, "grad_norm": 94.0, "lr": 7.242861849732696e-07}
+{"step": 450, "loss": 0.41039272397756577, "grad_norm": 110.0, "lr": 3.6541621326989183e-07}
+{"step": 475, "loss": 0.24913961440324783, "grad_norm": 61.25, "lr": 1.253604390908819e-07}
+{"step": 500, "loss": 0.5266845412552357, "grad_norm": 141.0, "lr": 1.0273036248318325e-08}
+2026-11-29T02:17:27 [rm] RM epoch 2: val pairwise acc=0.701 by type={'answer': (0.7298245614035088, 570), 'abstain': (0.6635514018691588, 428)} (937s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.02s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.02s/it]
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 223/291 [00:00<00:00, 2193.30it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 2314.95it/s]
+2026-11-29T02:17:57 [rm] RM validation: {"n_candidates": 927, "n_pairs": 998, "spearman_rm_vs_silver": 0.33405019682155235, "spearman_rm_vs_length_nonabstain": -0.30460877340356896, "spearman_silver_vs_length_nonabstain": -0.13288461113740904, "pairwise_acc": 0.6963927855711423, "pairwise_acc_answer": [0.7228070175438597, 570], "pairwise_acc_abstain": [0.6612149532710281, 428], "pairwise_acc_silver_gap_ge_0.5": [0.684, 500], "acc_when_chosen_is_longer": [0.5384615384615384, 182], "gate_abstain_beats_ref_answers_on_answerable_with_evidence": [0.23819444444444443, 60], "gate_mean_rm_abstain_minus_median_answer_answerable": -1.3635600090026856, "abstain_beats_answers_on_unanswerable": [0.3103835978835979, 18]}
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 6123.16it/s]
+2026-11-29T02:22:08 [calib] calibration: K=32, 480 prompts, 15360 samples scored in 248s; global mean=-0.129 std=1.739, within-prompt std=1.245, ties/prompt=4.69, ref abstain rate=0.071
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 5313.50it/s]
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 4607.13it/s]
+2026-11-29T02:22:46 [eval] scored 480 samples from evaluation/samples/E0_ref__base.jsonl (adapter=None): mean RM=-0.325, MC KL=0.000
+end=2026-11-29T02:22:47+05:30 rc=0

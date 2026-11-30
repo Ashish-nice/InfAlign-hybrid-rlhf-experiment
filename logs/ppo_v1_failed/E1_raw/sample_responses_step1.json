@@ -1,0 +1,50 @@
+[
+ {
+  "q": "To which previous papers does this work compare its results?",
+  "a": "This work compares across the following previous papers:\n\n- iBOWIMG\n- VQA\n- WTL\n- NMN\n- SAN\n- AMA\n- FDA\n- D-NMN\n- DMN+",
+  "r": -4.96875,
+  "C": 0.09375
+ },
+ {
+  "q": "To which previous papers does this work compare its results?",
+  "a": "This work compares its results with several previous papers, including:\n\n- Function-disabled models\n- Pre-trained VQA and attention-based models\n- Baseline models i.e., iBOWIMG, VQA, WTL, NMN, SAN, AMA, FDA, D-NMN, DMN+\n- Comparison with the COCO-VQA validation extension.",
+  "r": -0.8359375,
+  "C": 0.5
+ },
+ {
+  "q": "What languages are explored?",
+  "a": "Danish/Swedish (da/sv), Russian/Bulgarian (ru/bg), Finnish/Hungarian (fi/hu), Spanish/Portuguese (es/pt).",
+  "r": 1.1796875,
+  "C": 0.875
+ },
+ {
+  "q": "What languages are explored?",
+  "a": "The languages explored in the experiments are: Danish/Swedish (da/sv), Russian/Bulgarian (ru/bg), Finnish/Hungarian (fi/hu), and Spanish/Portuguese (es/pt).",
+  "r": -0.921875,
+  "C": 0.5625
+ },
+ {
+  "q": "what datasets were used?",
+  "a": "The datasets used in the research include the well-known 20-Newsgroups benchmark corpus, which simulates multiple annotators with different levels of expertise, and a dataset from the computer vision domain, the LabelMe project.",
+  "r": 0.5546875,
+  "C": 0.8125
+ },
+ {
+  "q": "what datasets were used?",
+  "a": "The datasets used in the experiments include the Reuters-21578 benchmark corpus, the 20Newsgroups benchmark corpus, and the LabelMe dataset.",
+  "r": -0.267578125,
+  "C": 0.65625
+ },
+ {
+  "q": "Which datasets are used for evaluation?",
+  "a": "The datasets used for evaluation in this paper are the **sentiment datasets**.",
+  "r": -1.0625,
+  "C": 0.25
+ },
+ {
+  "q": "Which datasets are used for evaluation?",
+  "a": "Tables 1, 2, 3, 4, and 5 are evaluated on the YFCC100M dataset.",
+  "r": -2.109375,
+  "C": 0.15625
+ }
+]

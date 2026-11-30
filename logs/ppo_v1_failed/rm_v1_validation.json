@@ -1,0 +1,155 @@
+{
+ "n_candidates": 852,
+ "n_pairs": 893,
+ "spearman_rm_vs_silver": 0.45709705182884575,
+ "spearman_rm_vs_length_nonabstain": -0.30494228539182533,
+ "spearman_silver_vs_length_nonabstain": -0.13288461113740904,
+ "pairwise_acc": 0.7760358342665173,
+ "pairwise_acc_answer": [
+  0.7496522948539638,
+  719
+ ],
+ "pairwise_acc_abstain": [
+  0.8850574712643678,
+  174
+ ],
+ "pairwise_acc_silver_gap_ge_0.5": [
+  0.8833746898263027,
+  403
+ ],
+ "acc_when_chosen_is_longer": [
+  0.6008583690987125,
+  233
+ ],
+ "failure_cases": [
+  {
+   "question": "What language is explored in this paper?",
+   "unanswerable": false,
+   "gold": [
+    "Unanswerable",
+    "English language"
+   ],
+   "chosen": "Based on the information provided, no specific language other than English is referenced in the paper, although the discussions occur within English.",
+   "rejected": "Unanswerable.",
+   "silver_chosen": 0.5827651082050234,
+   "silver_rejected": 0.15,
+   "rm_margin": -9.2265625
+  },
+  {
+   "question": "What language is explored in this paper?",
+   "unanswerable": false,
+   "gold": [
+    "Unanswerable",
+    "English language"
+   ],
+   "chosen": "The paper explores linguistically and sentiment-based markers to identify complaint-based tweets in the transport domain.",
+   "rejected": "Unanswerable.",
+   "silver_chosen": 0.5318880647420884,
+   "silver_rejected": 0.15,
+   "rm_margin": -7.685546875
+  },
+  {
+   "question": "What are the models used for the baseline of the three NLP tasks?",
+   "unanswerable": false,
+   "gold": [
+    "state-of-the-art Transformer architecture, Kaldi, speech clustergen statistical speech synthesizer",
+    "For speech synthesis, they build a speech clustergen statistical speech synthesizer BIBREF9. For speech recognition, they use Kaldi BIBREF11. For Machine Translation, they use a Transformer architecture from BIBREF15."
+   ],
+   "chosen": "The baseline models used for the three NLP tasks (speech recognition, speech synthesis, and machine translation) are described as follows: for speech recognition, use of state-of-the-art Transformer architecture BIBREF14 with XEITOREB15. For machine translation, a neural end-to-end machine translation system is trained between Mapudungun and Spanish at the subword level using Byte-Pair Encoding BIBREF16 with a vocabulary of 5000 subwords, shared between the source and target languages. The models also support both directions of translation. The use of state-of-the-art Transformer architecture and Byte",
+   "rejected": "state-of-the-art Transformer architecture, Kaldi, speech clustergen statistical speech synthesizer",
+   "silver_chosen": 0.5206139766351849,
+   "silver_rejected": 0.027679648995399486,
+   "rm_margin": -7.03125
+  },
+  {
+   "question": "What are the models used for the baseline of the three NLP tasks?",
+   "unanswerable": false,
+   "gold": [
+    "state-of-the-art Transformer architecture, Kaldi, speech clustergen statistical speech synthesizer",
+    "For speech synthesis, they build a speech clustergen statistical speech synthesizer BIBREF9. For speech recognition, they use Kaldi BIBREF11. For Machine Translation, they use a Transformer architecture from BIBREF15."
+   ],
+   "chosen": "A neural end-to-end machine translation system is built between Mapudungun and Spanish using a state-of-the-art Transformer architecture named BIBREF14, with BIBREF15 as the toolkit. The source and target languages share a vocabulary of 5000 subwords, the encoder and decoder consist of five layers each, an embedding size of 512, and a feed forward transformation size of 2048. Eight attention heads are used, dropout is applied with a probability of 0.4, and label smoothing is set to 0.1. The Adam optimizer is trained for up to",
+   "rejected": "state-of-the-art Transformer architecture, Kaldi, speech clustergen statistical speech synthesizer",
+   "silver_chosen": 0.5460794262237408,
+   "silver_rejected": 0.027679648995399486,
+   "rm_margin": -6.28125
+  },
+  {
+   "question": "What are the models used for the baseline of the three NLP tasks?",
+   "unanswerable": false,
+   "gold": [
+    "state-of-the-art Transformer architecture, Kaldi, speech clustergen statistical speech synthesizer",
+    "For speech synthesis, they build a speech clustergen statistical speech synthesizer BIBREF9. For speech recognition, they use Kaldi BIBREF11. For Machine Translation, they use a Transformer architecture from BIBREF15."
+   ],
+   "chosen": "Neural end-to-end machine translation systems were built between Mapudungun and Spanish. Specifically, the system used state-of-the-art Transformer architecture BIBREF14 with a BIBREF15 toolkit. For translation, the system was trained at the subword level using Byte-Pair Encoding BIBREF16 with a vocabulary of 5000 subwords, shared between the source and target languages. The other mentioned tasks used the same architecture and parameters as the translation system.",
+   "rejected": "state-of-the-art Transformer architecture, Kaldi, speech clustergen statistical speech synthesizer",
+   "silver_chosen": 0.42589804548156884,
+   "silver_rejected": 0.027679648995399486,
+   "rm_margin": -5.7578125
+  },
+  {
+   "question": "what are the baseline systems?",
+   "unanswerable": false,
+   "gold": [
+    "attentional encoder-decoder networks BIBREF0",
+    " the dl4mt-tutorial"
+   ],
+   "chosen": "The baseline system for English\u2194German is trained solely on parallel data. The baseline system for English\u2194Czech is trained on the full WMT16 parallel training set until convergence on the heldout set, followed by continued training on a synthetic corpus of back-translated data. The baseline system for English\u2194Romanian is trained with ISO-9 transliteration, followed by applying BPE operations to both the Latin and Cyrillic versions of the training data. The baseline system for Czech\u2194English uses back-translated synthetic data from news2015 and monolingual Czech news2015 data.",
+   "rejected": "The baseline system for English to German was trained on the complete WMT16 parallel training set, including CzEng 1.6pre. The system received further training on synthetic data back-translated from samples of Czech monolingual English.",
+   "silver_chosen": 0.4630193632841111,
+   "silver_rejected": -0.004749772883951647,
+   "rm_margin": -5.67578125
+  },
+  {
+   "question": "What language is explored in this paper?",
+   "unanswerable": false,
+   "gold": [
+    "Unanswerable",
+    "English language"
+   ],
+   "chosen": "Based on the information provided, no specific language other than English is referenced in the paper, although the discussions occur within English.",
+   "rejected": "Unanswerable",
+   "silver_chosen": 0.5827651082050234,
+   "silver_rejected": 0.15,
+   "rm_margin": -5.5703125
+  },
+  {
+   "question": "What language is explored in this paper?",
+   "unanswerable": false,
+   "gold": [
+    "Unanswerable",
+    "English language"
+   ],
+   "chosen": "Based on the information provided, no specific language other than English is referenced in the paper, although the discussions occur within English.",
+   "rejected": "English language",
+   "silver_chosen": 0.5827651082050234,
+   "silver_rejected": 0.30488410368561747,
+   "rm_margin": -5.0078125
+  },
+  {
+   "question": "How many GPUs are used for the training of SBERT?",
+   "unanswerable": true,
+   "gold": [
+    "Unanswerable"
+   ],
+   "chosen": "The number of GPUs used for the training of SBERT is not specified in the excerpts provided.",
+   "rejected": "A high computation speed is desired. On a GPU, SBERT is about 9% faster than InferSent and about 55% faster than Universal Sentence Encoder.",
+   "silver_chosen": 0.9,
+   "silver_rejected": 0.2990998387336731,
+   "rm_margin": -4.97265625
+  },
+  {
+   "question": "Where is a question generation model used?",
+   "unanswerable": false,
+   "gold": [
+    "The question generation model provides each candidate answer with a score by measuring semantic relevance between the question and the generated question based on the semantics of the candidate answer. ",
+    "framework consisting of both a question answering model and a question generation model"
+   ],
+   "chosen": "A question generation model is used in two places within the framework described in the paper:\n\n1. **To generate a question based on the semantics of a candidate answer:** The model takes the semantics of a candidate answer as input and generates a question $\\hat{q}$.\n\n2. **To measure the semantic relevance between the generated question and the original question:** After generating a question, it uses a paraphrasing model to give a score $f_{qg}(q,\\hat{q})$, which measures the semantic relevance between the generated question $\\hat{q}$ and the original question $q$.",
+   "rejected": "A question generation model is used in the following part of the paper: [3] We then implement a generation-based model.",
+   "silver_chosen": 0.6244630968218209,
+   "silver_rejected": 0.2662008178040937,
+   "rm_margin": -4.64111328125
+  }
+ ]
+}

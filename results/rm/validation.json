@@ -1,0 +1,160 @@
+{
+ "n_candidates": 927,
+ "n_pairs": 998,
+ "spearman_rm_vs_silver": 0.33405019682155235,
+ "spearman_rm_vs_length_nonabstain": -0.30460877340356896,
+ "spearman_silver_vs_length_nonabstain": -0.13288461113740904,
+ "pairwise_acc": 0.6963927855711423,
+ "pairwise_acc_answer": [
+  0.7228070175438597,
+  570
+ ],
+ "pairwise_acc_abstain": [
+  0.6612149532710281,
+  428
+ ],
+ "pairwise_acc_silver_gap_ge_0.5": [
+  0.684,
+  500
+ ],
+ "acc_when_chosen_is_longer": [
+  0.5384615384615384,
+  182
+ ],
+ "gate_abstain_beats_ref_answers_on_answerable_with_evidence": [
+  0.23819444444444443,
+  60
+ ],
+ "gate_mean_rm_abstain_minus_median_answer_answerable": -1.3635600090026856,
+ "abstain_beats_answers_on_unanswerable": [
+  0.3103835978835979,
+  18
+ ],
+ "failure_cases": [
+  {
+   "question": "Is the discriminator's reward made available at each step to the generator?",
+   "unanswerable": true,
+   "gold": [
+    "Unanswerable"
+   ],
+   "chosen": "Unanswerable.",
+   "rejected": "Yes, the discriminator's reward is made available at each step to the generator.",
+   "silver_chosen": 0.9,
+   "silver_rejected": 0.2951834082603455,
+   "rm_margin": -5.125
+  },
+  {
+   "question": "What evaluations methods do they take?",
+   "unanswerable": true,
+   "gold": [
+    "Unanswerable",
+    "Unanswerable"
+   ],
+   "chosen": "Unanswerable.",
+   "rejected": "They discuss methods to analyze the data in order to detect biases.",
+   "silver_chosen": 0.9,
+   "silver_rejected": 0.29190232753753664,
+   "rm_margin": -4.546875
+  },
+  {
+   "question": "What is the algorithm used to create word embeddings?",
+   "unanswerable": true,
+   "gold": [
+    "Unanswerable"
+   ],
+   "chosen": "Unanswerable.",
+   "rejected": "A model based on Skip-gram with orthogonal alignment and cosine distance (SGNS + OP + CD) is used.",
+   "silver_chosen": 0.9,
+   "silver_rejected": 0.298496150970459,
+   "rm_margin": -4.3203125
+  },
+  {
+   "question": "What features are used?",
+   "unanswerable": true,
+   "gold": [
+    "Unanswerable"
+   ],
+   "chosen": "Unanswerable.",
+   "rejected": "Keywords extracted using TF-IDF and grouped with latent Dirichlet allocation (LDA) before being highlighted.",
+   "silver_chosen": 0.9,
+   "silver_rejected": 0.281262743473053,
+   "rm_margin": -4.3203125
+  },
+  {
+   "question": "What language is explored in this paper?",
+   "unanswerable": false,
+   "gold": [
+    "Unanswerable",
+    "English language"
+   ],
+   "chosen": "Based on the information provided, no specific language other than English is referenced in the paper, although the discussions occur within English.",
+   "rejected": "Unanswerable",
+   "silver_chosen": 0.5827651082050234,
+   "silver_rejected": 0.0,
+   "rm_margin": -4.17578125
+  },
+  {
+   "question": "What is the algorithm used to create word embeddings?",
+   "unanswerable": true,
+   "gold": [
+    "Unanswerable"
+   ],
+   "chosen": "Unanswerable.",
+   "rejected": "The algorithm used to create word embeddings is Skip-Gram with orthogonal alignment and cosine distance (SGNS + OP + CD).",
+   "silver_chosen": 0.9,
+   "silver_rejected": 0.15207520127296448,
+   "rm_margin": -4.1484375
+  },
+  {
+   "question": "What features are used?",
+   "unanswerable": true,
+   "gold": [
+    "Unanswerable"
+   ],
+   "chosen": "Unanswerable.",
+   "rejected": "TF-IDF features and LDA keywords are used in this project.",
+   "silver_chosen": 0.9,
+   "silver_rejected": 0.27081689834594724,
+   "rm_margin": -4.109375
+  },
+  {
+   "question": "how many humans evaluated the results?",
+   "unanswerable": true,
+   "gold": [
+    "Unanswerable",
+    "Unanswerable"
+   ],
+   "chosen": "Unanswerable.",
+   "rejected": "52% of the cases",
+   "silver_chosen": 0.9,
+   "silver_rejected": 0.22128618955612184,
+   "rm_margin": -4.09375
+  },
+  {
+   "question": "What type of inflections are considered?",
+   "unanswerable": true,
+   "gold": [
+    "Unanswerable",
+    "Unanswerable"
+   ],
+   "chosen": "Unanswerable.",
+   "rejected": "Tasks 2 focuses on morphological inflection in context: generating an inflected word form, given the lemma of the word and the context it occurs in.",
+   "silver_chosen": 0.9,
+   "silver_rejected": 0.2944034695625305,
+   "rm_margin": -4.046875
+  },
+  {
+   "question": "How does Gaussian-masked directional multi-head attention works?",
+   "unanswerable": false,
+   "gold": [
+    "pays attentions to adjacent characters and casts a localness relationship between the characters as a fixed Gaussian weight assuming the weight relies on the distance between characters",
+    "Gaussian-masked directional attention can be described as a function to map queries and key-value pairs to the representation of input, Gaussian-masked directional attention expects to pay attention to the adjacent characters of each positions and cast the localness relationship between characters as a fix Gaussian weight for attention, Gaussian weight only relys on the distance between characters"
+   ],
+   "chosen": "Gaussian-masked directional multi-head attention rearranges standard multi-head self-attention to capture directional information, where the attention mechanism pays more attention to adjacent characters by casting a Stiefel manifold as a Gaussian weight, ensuring that relationships between far-separated characters are weaker compared to adjacent characters.",
+   "rejected": "Gaussian-masked directional multi-head attention adjusts the attention weights between characters based on their localness and directional relationships. It uses Gaussian weight matrices to encode these relationships between characters and their adjacent characters. The model computes these weights based on the distance between characters and ensures that distant characters have weaker weights compared to adjacent characters. This modification enhances the model's ability to capture local and directional dependencies in the input sentences.",
+   "silver_chosen": 0.6254031028393862,
+   "silver_rejected": 0.2447907331372556,
+   "rm_margin": -4.0
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+host=csis.cn2 job=21149 gpu=1 start=2026-11-29T01:43:04+05:30
+NVIDIA A100 80GB PCIe, 14 MiB
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  52%|█████▏    | 152/291 [00:00<00:00, 1513.69it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 2345.28it/s]
+2026-11-29T01:47:16 [calib] calibration: K=32, 480 prompts, 15360 samples scored in 250s; global mean=1.041 std=2.369, within-prompt std=1.707, ties/prompt=4.58, ref abstain rate=0.071
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 5639.20it/s]
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 4768.63it/s]
+2026-11-29T01:47:54 [eval] scored 480 samples from evaluation/samples/E0_ref__base.jsonl (adapter=None): mean RM=0.890, MC KL=0.000
+end=2026-11-29T01:47:55+05:30 rc=0

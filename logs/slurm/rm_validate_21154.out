@@ -1,0 +1,5 @@
+host=csis.cn3 job=21154 gpu=1 start=2026-11-29T01:43:04+05:30
+NVIDIA A100 80GB PCIe, 14 MiB
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  63%|██████▎   | 183/291 [00:00<00:00, 1822.00it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1893.84it/s]
+2026-11-29T01:43:28 [rm] RM validation: {"n_candidates": 852, "n_pairs": 893, "spearman_rm_vs_silver": 0.45709705182884575, "spearman_rm_vs_length_nonabstain": -0.30494228539182533, "spearman_silver_vs_length_nonabstain": -0.13288461113740904, "pairwise_acc": 0.7760358342665173, "pairwise_acc_answer": [0.7496522948539638, 719], "pairwise_acc_abstain": [0.8850574712643678, 174], "pairwise_acc_silver_gap_ge_0.5": [0.8833746898263027, 403], "acc_when_chosen_is_longer": [0.6008583690987125, 233]}
+end=2026-11-29T01:43:29+05:30 rc=0

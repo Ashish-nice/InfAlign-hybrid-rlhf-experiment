@@ -1,0 +1,50 @@
+[
+ {
+  "q": "To which previous papers does this work compare its results?",
+  "a": "This work compares across several papers including:\n\n- Popular baseline models: iBOWIMG (baseline), VQA, WTL (models), NMN (models), SAN, AMA (state-of-the-art attention-based VQA),\n- State-of-the-art attention-based models: FDA, D-NMN, DMN+\n- Two tasks results showed are compared vs attention-based methods specifically, indicating competitive or superior efficiency!",
+  "r": 0.75390625,
+  "C": 0.9375
+ },
+ {
+  "q": "To which previous papers does this work compare its results?",
+  "a": "This work compares its results with several previous papers including:  \n- ABCD reference library  \n- Detection/caption/benchmark  \n- Arms replacement methods  \n- Multi-task learning paradigm",
+  "r": -1.890625,
+  "C": 0.28125
+ },
+ {
+  "q": "What languages are explored?",
+  "a": "Danish/Swan (da/sv), Russian/Bulgary (ru/ bg), Finnish//Hungarian (fi/hu), Spanish/Portuguese (es/ pt).",
+  "r": 1.8984375,
+  "C": 1.0
+ },
+ {
+  "q": "What languages are explored?",
+  "a": "The languages explored include Danish/Swedish (da/sv), Russian/Bulgarian (ru/bg), Finnish/Hungarian (fi/hu), and Spanish/Portuguese (es/pt).",
+  "r": -1.5859375,
+  "C": 0.21875
+ },
+ {
+  "q": "what datasets were used?",
+  "a": "The datasets used include:\n\n1. The well-known 20-Newsgroups benchmark corpus.\n2. The LabelMe project dataset simulated similar to Reuters-21578.",
+  "r": -0.3203125,
+  "C": 0.65625
+ },
+ {
+  "q": "what datasets were used?",
+  "a": "The datasets used in the study include:\n\n1. **Reuters-21578 Benchmark Corpus**: Categorized by a group from Reuters Ltd and Carnegie Group Inc.\n2. **LabelMe Dataset** (Computer Vision): An open online tool allowing users to label images based on predefined categories like highway, inside city, etc.\n3. **20-Networks Corpus**: Consists of twenty-thousand messages representing twenty news groups and later divided into smaller partitions based on superclass, subclass, and features.\n4. **We8there Corpora**: Utilized for regression-based predictions. (Note: However, since regression datasets aren't",
+  "r": -1.2421875,
+  "C": 0.359375
+ },
+ {
+  "q": "Which datasets are used for evaluation?",
+  "a": "The datasets used for evaluation include:\n\n1. Sentiment datasets.\n2. The 312k class multi-class dataset.\n3. Chinese sentences preprocessed as eventually tokenized sequences.\n4. News snippet corpora CRITICC-MAC and SmogCNET.",
+  "r": -2.609375,
+  "C": 0.125
+ },
+ {
+  "q": "Which datasets are used for evaluation?",
+  "a": "Tables 1, 2, 3 describe the sentiment analysis datasets used for evaluation.",
+  "r": -1.546875,
+  "C": 0.1875
+ }
+]
